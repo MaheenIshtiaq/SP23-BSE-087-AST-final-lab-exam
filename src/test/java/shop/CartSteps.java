@@ -3,6 +3,7 @@ package shop;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.ParameterType;
 import io.cucumber.datatable.DataTable;
 
 import java.util.List;
@@ -16,6 +17,11 @@ public class CartSteps {
 
     private Cart cart;
     private String lastErrorMessage;
+
+    @ParameterType("\\$(\\d+(?:\\.\\d+)?)")
+    public Double money(String amount) {
+        return Double.parseDouble(amount);
+    }
 
     @Given("an empty cart")
     public void an_empty_cart() {
@@ -110,5 +116,15 @@ public class CartSteps {
             int qty = Integer.parseInt(row.get("quantity"));
             cart.addItem(item, qty);
         }
+    }
+
+    @Then("the subtotal should equal {money}")
+    public void the_subtotal_should_equal(Double amount) {
+        assertEquals(amount, cart.getSubtotal());
+    }
+
+    @Then("the total should equal {money}")
+    public void the_total_should_equal(Double amount) {
+        assertEquals(amount, cart.getTotal());
     }
 }

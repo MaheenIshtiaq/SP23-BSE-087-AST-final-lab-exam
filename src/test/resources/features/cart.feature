@@ -84,3 +84,20 @@ Feature: Shopping Cart
     Then the cart should contain 3 "Pen"
     And the cart should contain 2 "Notebook"
     And the cart should contain 1 "Backpack"
+
+  Scenario: Check subtotal using money parameter type
+    Given an empty cart
+    When the customer adds 1 "Backpack" to the cart
+    And the customer adds 1 "Notebook" to the cart
+    Then the subtotal should equal $45.00
+
+    Scenario: Check subtotal using money parameter type
+    Given an empty cart
+    When the customer adds 1 "Backpack" to the cart
+    And the customer adds 1 "Notebook" to the cart
+    Then the subtotal should equal $45.00
+
+  Scenario: Check total using money parameter type
+    Given an empty cart
+    When the customer adds 1 "Pen" to the cart
+    Then the total should equal $7.00
