@@ -3,6 +3,10 @@ package shop;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+import io.cucumber.datatable.DataTable;
+
+import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -96,5 +100,15 @@ public class CartSteps {
     public void the_shipping_cost_should_be_str(String expected) {
         if (expected.equals("N/A")) return;
         assertEquals(Double.parseDouble(expected), cart.getShippingCost());
+    }
+
+    @When("the customer adds these items:")
+    public void the_customer_adds_these_items(DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            String item = row.get("item");
+            int qty = Integer.parseInt(row.get("quantity"));
+            cart.addItem(item, qty);
+        }
     }
 }

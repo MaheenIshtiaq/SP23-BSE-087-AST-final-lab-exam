@@ -72,4 +72,15 @@ Feature: Shopping Cart
       | 1 Headphones, 7 Notebook  | SAVE20  | 95.0       | 0.0      |
       | 1 Backpack, 1 Headphones  | SAVE20  | 80.0       | 0.0      |
       | 1 Pen                     | FAKE99  | ERROR      | N/A      |
-      | 10 Notebook                | NONE    | 50.0       | 0.0      |
+      | 10 Notebook               | NONE    | 50.0       | 0.0      |
+
+  Scenario: Add multiple items using a data table
+    Given an empty cart
+    When the customer adds these items:
+      | item       | quantity |
+      | Pen        | 3        |
+      | Notebook   | 2        |
+      | Backpack   | 1        |
+    Then the cart should contain 3 "Pen"
+    And the cart should contain 2 "Notebook"
+    And the cart should contain 1 "Backpack"
