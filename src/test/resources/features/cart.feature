@@ -57,3 +57,19 @@ Feature: Shopping Cart
     When the customer adds 1 "Notebook" to the cart
     And the customer removes "Notebook" from the cart
     Then the cart should not contain "Notebook"
+
+    Scenario Outline: Discount codes and shipping threshold
+    Given an empty cart
+    When the customer adds "<items>" to the cart
+    And the customer applies discount code "<code>"
+    Then the final subtotal should be "<discounted>"
+    And the shipping cost should be "<shipping>"
+
+    Examples:
+      | items                     | code    | discounted | shipping |
+      | 1 Headphones              | SAVE10  | 54.0       | 0.0      |
+      | 1 Backpack                | SAVE10  | 36.0       | 5.0      |
+      | 1 Headphones, 7 Notebook  | SAVE20  | 95.0       | 0.0      |
+      | 1 Backpack, 1 Headphones  | SAVE20  | 80.0       | 0.0      |
+      | 1 Pen                     | FAKE99  | ERROR      | N/A      |
+      | 10 Notebook                | NONE    | 50.0       | 0.0      |

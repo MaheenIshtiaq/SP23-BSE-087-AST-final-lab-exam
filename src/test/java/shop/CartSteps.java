@@ -16,6 +16,7 @@ public class CartSteps {
     @Given("an empty cart")
     public void an_empty_cart() {
         cart = new Cart();
+        lastErrorMessage = null;
     }
 
     @When("the customer adds {int} {string} to the cart")
@@ -60,5 +61,40 @@ public class CartSteps {
     @Then("an error {string} should be shown")
     public void an_error_should_be_shown(String message) {
         assertTrue(lastErrorMessage != null && lastErrorMessage.equals(message));
+    }
+
+    @When("the customer adds {string} to the cart")
+    public void the_customer_adds_items_to_the_cart(String itemList) {
+        for (String entry : itemList.split(",")) {
+            String[] parts = entry.trim().split(" ", 2);
+            int qty = Integer.parseInt(parts[0]);
+            String name = parts[1];
+            cart.addItem(name, qty);
+        }
+    }
+
+    @When("the customer applies discount code {string}")
+    public void the_customer_applies_discount_code(String code) {
+        if (code.equals("NONE")) return;
+        try {
+            cart.applyDiscountCode(code);
+        } catch (IllegalArgumentException e) {
+            lastErrorMessage = e.getMessage();
+        }
+    }
+
+    @Then("the final subtotal should be {string}")
+    public void the_final_subtotal_should_be(String expected) {
+        if (expected.equals("ERROR")) {
+            assertEquals("Invalid code", lastErrorMessage);
+        } else {
+            assertEquals(Double.parseDouble(expected), cart.getDiscountedSubtotal());
+        }
+    }
+
+    @Then("the shipping cost should be {string}")
+    public void the_shipping_cost_should_be_str(String expected) {
+        if (expected.equals("N/A")) return;
+        assertEquals(Double.parseDouble(expected), cart.getShippingCost());
     }
 }
