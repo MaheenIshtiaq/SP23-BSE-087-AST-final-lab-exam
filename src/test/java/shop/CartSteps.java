@@ -4,6 +4,10 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.ParameterType;
+import io.cucumber.java.Before;
+import io.cucumber.java.After;
+import io.cucumber.java.AfterStep;
+import io.cucumber.java.Scenario;
 import io.cucumber.datatable.DataTable;
 
 import java.util.List;
@@ -17,6 +21,25 @@ public class CartSteps {
 
     private Cart cart;
     private String lastErrorMessage;
+
+    @Before
+    public void setUp() {
+        cart = new Cart();
+        lastErrorMessage = null;
+    }
+
+    @After
+    public void tearDown() {
+        cart = null;
+        lastErrorMessage = null;
+    }
+
+    @AfterStep
+    public void afterStep(Scenario scenario) {
+        if (scenario.isFailed()) {
+            scenario.log("Step failed in scenario: " + scenario.getName());
+        }
+    }
 
     @ParameterType("\\$(\\d+(?:\\.\\d+)?)")
     public Double money(String amount) {
