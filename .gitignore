@@ -1,3 +1,6 @@
 target/
 *.class
 !target/cucumber-reports/report.html
+cypress-part-b/node_modules/
+cypress-part-b/cypress/videos/
+cypress-part-b/cypress/screenshots/
